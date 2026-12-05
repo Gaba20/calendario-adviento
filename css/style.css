@@ -1,0 +1,458 @@
+
+/* PALETA DE COLORES */
+
+:root {
+    --azul-noche: #17243d;
+    --dorado: #d8b875;
+    --crema: #f5edda;
+    --rojo: #a94349;
+    --verde: #879c86;
+}
+
+/* FUENTES PERSONALIZADAS */
+
+@font-face {
+    font-family: 'Milky Biscuit';
+    src: url('../fonts/Milky Biscuit.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Montreal';
+    src: url('../fonts/Montreal.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Please Write Me a Song';
+    src: url('../fonts/Please write me a song.ttf') format('truetype');
+}
+
+/* ESTILO GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color:#01061d;
+    color: var(--rojo)
+    font-family: 'Montreal', sans-serif;
+    text-align: center;
+    min-height: 100vh;
+}
+
+/* ENCABEZADO */
+
+header {
+    padding: 20px 20px 20px;
+}
+
+.decoracion {
+    color: var(--dorado);
+    font-size: 25px;
+    letter-spacing: 12px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-family: 'Milky Biscuit';
+    color: var(--dorado);
+    font-size: 80px;
+    letter-spacing: 4px;
+    margin-top: 8px;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    font-family: 'Please write me a song';
+    font-size: 20px;
+    color: var(--dorado);
+    margin-top: 5px;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+#mensaje-fecha {
+    color: var(--dorado);
+    margin-top: 20px;
+}
+
+/* REPRODUCTOR */
+
+.reproductor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 5px;
+    font-family: 'Please write me a song';
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+#boton-musica {
+    background: var(--dorado);
+    color: var(--azul-noche);
+    border: none;
+    border-radius: 20px;
+    padding: 10px 18px;
+    cursor: pointer;
+}
+
+#volumen {
+    accent-color: var(--dorado);
+    width: 110px;
+}
+
+.reproductor label {
+    color: var(--dorado);
+}
+
+/* CALENDARIO */
+
+#calendario {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    gap: 16px;
+
+    width: min(94vw, 1450px);
+    max-width: none;
+
+    margin: 0 auto;
+    padding: 12px;
+}
+
+.puerta {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+
+    padding: 0;
+    border: 18px solid transparent;
+
+
+    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='white' fill-rule='evenodd' d='M15 5 Q20 -1 25 5 T35 5 T45 5 T55 5 T65 5 T75 5 T85 5 Q95 5 95 15 Q101 20 95 25 T95 35 T95 45 T95 55 T95 65 T95 75 T95 85 Q95 95 85 95 Q80 101 75 95 T65 95 T55 95 T45 95 T35 95 T25 95 T15 95 Q5 95 5 85 Q-1 80 5 75 T5 65 T5 55 T5 45 T5 35 T5 25 T5 15 Q5 5 15 5 Z M20 20 H80 V80 H20 Z'/%3E%3C/svg%3E");
+    border-image-slice: 20 fill;
+    border-image-repeat: round;
+
+    background: transparent;
+    overflow: visible;
+    cursor: pointer;
+
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.marco-puerta {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.marco-puerta img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    margin: 0;
+}
+
+.puerta:not(:disabled):hover {
+    transform: translateY(-4px) scale(1.03);
+    filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.6));
+}
+
+/* VENTANA DE REGALOS */
+
+dialog {
+    width: min(90%, 450px);
+    border: 2px solid var(--azul-noche);
+    border-radius: 18px;
+    padding: 35px 25px;
+    background: var(--crema);
+    color: black;
+    text-align: center;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+#cerrar-regalo {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: var(--azul-noche);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.etiqueta-regalo {
+    color: var(--dorado);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    font-family: 'Please write me a song';
+    font-size: 20px;
+    padding: 5px;
+    color: white;
+    letter-spacing: 1px;
+}
+
+/* NIEVE ANIMADA */
+
+#nieve {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.copo {
+    position: absolute;
+    top: -30px;
+    color: white;
+    opacity: 0.85;
+    user-select: none;
+
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+    0% {
+        transform: translate3d(0, -30px, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate3d(35px, 50vh, 0) rotate(180deg);
+    }
+
+    100% {
+        transform: translate3d(-15px, 105vh, 0) rotate(360deg);
+    }
+}
+
+#titulo-regalo {
+    font-family: 'Milky Biscuit';
+    font-size: 27px;
+    letter-spacing: 1px;
+    color: black;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.mensaje-preparacion {
+    font-family: 'Please write me a song';
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    font-weight: bold;
+    color: black;
+}
+
+/* REGALO DEL DÍA 1: CORAZÓN */
+
+.regalo-corazon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.corazon-cerrado {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.5s ease;
+}
+
+.corazon-cerrado span {
+    font-size: 130px;
+    color: #c75b70;
+    line-height: 1;
+    text-shadow: 3px 5px 8px rgba(0, 0, 0, 0.2);
+}
+
+.corazon-cerrado small {
+    font-family: 'Please Write Me a Song', cursive;
+    font-size: 22px;
+    color: var(--azul-noche);
+}
+
+.corazon-cerrado:hover {
+    transform: scale(1.08);
+}
+
+.corazon-cerrado.abierto {
+    transform: scale(0.75) rotate(-15deg);
+}
+
+.carta-corazon {
+    background: #fff8f0;
+    color: #493b42;
+    padding: 25px;
+    border: 2px solid #e8b5bd;
+    border-radius: 15px;
+    width: 100%;
+    font-family: 'Please Write Me a Song', cursive;
+    font-size: 19px;
+    line-height: 1.7;
+    animation: aparecerCarta 0.8s ease;
+}
+
+@keyframes aparecerCarta {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* REGALO DEL DÍA 2: CASETE */
+
+.regalo-playlist {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cassette {
+    width: 250px;
+    height: 160px;
+    background: #e9b7c5;
+    border: 5px solid #c98b9d;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 7px 12px rgba(0, 0, 0, 0.2);
+    position: relative;
+    margin-top: 15px;
+}
+
+.cassette-etiqueta {
+    background: #fff4e9;
+    border-radius: 6px;
+    padding: 5px;
+    color: #58434a;
+}
+
+.cassette-etiqueta p {
+    font-family: 'Milky Biscuit';
+    margin: 0;
+    font-size: 19px;
+}
+
+.cassette-etiqueta span {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.cassette-ventana {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #b77e90;
+    margin: 10px auto 0;
+    width: 75%;
+    height: 38px;
+    border-radius: 20px;
+}
+
+.carrete {
+    background: #fff4e9;
+    color: #9c6578;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cassette-linea {
+    height: 5px;
+    width: 60%;
+    background: #fff4e9;
+    margin: 10px auto 0;
+    border-radius: 5px;
+}
+
+.regalo-playlist > p {
+    font-family: 'Please Write Me a Song', cursive;
+    font-size: 20px;
+    color: #58434a;
+}
+
+.boton-spotify {
+    display: inline-block;
+    background: #e9b7c5;
+    color: #9c6578;
+    padding: 12px 22px;
+    border: 2px solid #9c6578;
+    border-radius: 17px;
+    text-decoration: none;
+    font-family: 'Please write me a song';
+    letter-spacing: 1px;
+    font-weight: bold;
+    transition: transform 0.2s ease;
+}
+
+.boton-spotify:hover {
+    transform: scale(1.05);
+}
+
+/* REGALO DEL DÍA 3: LISTA */
+
+.regalo-lista {
+    background: #fff8f0;
+    border: 2px solid #9c6578;
+    border-radius: 15px;
+    padding: 20px 25px;
+    color: var(--azul-noche);
+    text-align: left;
+    margin-top: 20px;
+}
+
+.introduccion-lista {
+    font-family: 'Please Write Me a Song', cursive;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    color: #58434a;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.regalo-lista ol {
+    padding-left: 25px;
+    margin-bottom: 0;
+}
+
+.regalo-lista li {
+    font-family: 'Please write me a song', sans-serif;
+    font-size: 17px;
+    line-height: 1.3;
+    padding-left: 5px;
+    margin-bottom: 7px;
+}
+
+.regalo-lista li::marker {
+    color: #9c6578;
+    font-weight: bold;
+}

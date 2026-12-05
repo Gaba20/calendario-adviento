@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manfred's Advent Calendar 2026</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Nieve animada -->
+    <div id="nieve"></div>
+
+    <!-- Encabezado -->
+    <header>
+        <p class="decoracion">✦ ❄ ✦</p>
+
+        <h1>Calendario de Adviento</h1>
+
+        <p class="subtitulo">
+            24 días, 24 sorpresas ♡
+        </p>
+
+        <p id="mensaje-fecha"></p>
+
+        <!-- Reproductor -->
+        <div class="reproductor">
+
+            <button id="boton-musica">
+                ♫
+            </button>
+
+            <label for="volumen">Volumen</label>
+
+            <input
+                type="range"
+                id="volumen"
+                min="0"
+                max="1"
+                step="0.01"
+                value="1"
+            >
+
+        </div>
+
+        <audio id="musica-fondo" loop>
+            <source src="music/navidad.mp3" type="audio/mpeg">
+        </audio>
+
+    </header>
+
+    <!-- Calendario -->
+    <main>
+
+        <section id="calendario">
+            <!-- JavaScript coloca aquí las 24 puertas -->
+        </section>
+
+    </main>
+
+    <!-- Ventana de regalos -->
+    <dialog id="ventana-regalo">
+
+        <button id="cerrar-regalo" aria-label="Cerrar">
+            ✕
+        </button>
+
+        <h2 id="titulo-regalo"></h2>
+
+        <div id="contenido-regalo"></div>
+
+    </dialog>
+
+    <footer>
+        <p>Hecho con mucho amor ♡ ~ Gaby</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
