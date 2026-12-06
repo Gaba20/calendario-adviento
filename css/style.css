@@ -34,7 +34,7 @@
 
 body {
     background-color:#01061d;
-    color: var(--rojo)
+    color: var(--rojo);
     font-family: 'Montreal', sans-serif;
     text-align: center;
     min-height: 100vh;
@@ -306,7 +306,7 @@ footer {
     border: 2px solid #e8b5bd;
     border-radius: 15px;
     width: 100%;
-    font-family: 'Please Write Me a Song', cursive;
+    font-family: 'Please Write Me a Song';
     font-size: 19px;
     line-height: 1.7;
     animation: aparecerCarta 0.8s ease;
@@ -455,4 +455,201 @@ footer {
 .regalo-lista li::marker {
     color: #9c6578;
     font-weight: bold;
+}
+
+
+/* ============================= */
+/* DÍA 4: SOPA DE LETRAS */
+/* ============================= */
+
+.juego-sopa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.instrucciones-sopa {
+    font-family: 'Please Write Me a Song';
+    font-size: 20px;
+    color: var(--azul-noche);
+    text-align: center;
+    margin: 0;
+}
+
+.temporizador-sopa {
+    font-family: 'Milky Biscuit', cursive;
+    font-size: 38px;
+    color: #c75b70;
+    font-weight: bold;
+}
+
+.boton-iniciar-sopa {
+    background: var(--azul-noche);
+    color: var(--crema);
+    border: 2px solid var(--dorado);
+    border-radius: 25px;
+    padding: 10px 22px;
+    font-family: 'Please write me a song';
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.boton-iniciar-sopa:hover {
+    transform: scale(1.05);
+}
+
+.boton-iniciar-sopa:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
+.cuadricula-sopa {
+    display: grid;
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+    gap: 3px;
+    width: 100%;
+    max-width: 520px;
+    padding: 10px;
+    background: #e9dfca;
+    border: 3px solid var(--dorado);
+    border-radius: 12px;
+}
+
+.celda-sopa {
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid #d2c4a8;
+    border-radius: 4px;
+    background: #fffaf0;
+    color: var(--azul-noche);
+    font-family: 'Milky Biscuit';
+    font-size: clamp(9px, 2vw, 16px);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.celda-sopa:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+.celda-sopa.celda-seleccionada {
+    background: #e9b7c5;
+    border-color: #c75b70;
+}
+
+.celda-sopa.celda-encontrada {
+    background: #879c86;
+    color: white;
+    border-color: #647d65;
+}
+
+.lista-palabras {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.palabra-sopa {
+    background: #f5edda;
+    color: var(--azul-noche);
+    border: 1px solid #d8b875;
+    border-radius: 15px;
+    padding: 5px 10px;
+    font-family: 'Please write me a song', bold;
+    font-size: 15px;
+}
+
+.palabra-encontrada {
+    background: #879c86;
+    color: white;
+    text-decoration: line-through;
+    opacity: 0.8;
+}
+
+#progreso-sopa {
+    font-family: 'Please Write Me a Song';
+    font-size: 20px;
+    color: var(--azul-noche);
+    margin: 0;
+}
+
+.premio-galletas {
+    background: #fff8f0;
+    border: 2px solid #d8b875;
+    border-radius: 15px;
+    padding: 12px;
+    margin-top: 5px;
+    text-align: center;
+    color: var(--azul-noche);
+    animation: aparecerCarta 0.8s ease;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.premio-galletas h3 {
+    font-family: 'Please write me a song';
+    font-size: 20px;
+    color: #c75b70;
+}
+
+.premio-galletas p,
+.premio-galletas h2 {
+    font-family: 'Please Write Me a Song';
+}
+
+.premio-galletas h2 {
+    font-size: 20px;
+    color: #c75b70;
+}
+
+.premio-galletas h3,
+.premio-galletas p,
+.premio-galletas h2 {
+    margin: 3px 0;
+}
+
+@media (max-width: 600px) {
+    .cuadricula-sopa {
+        gap: 2px;
+        padding: 5px;
+    }
+
+    .celda-sopa {
+        font-size: 10px;
+    }
+
+    .palabra-sopa {
+        font-size: 10px;
+        padding: 4px 7px;
+    }
+}
+
+.carta-texto {
+    background: #fff8f0;
+    color: #493b42;
+    padding: 5px 25px;
+    border: 3px solid #e8b5bd;
+    border-radius: 15px;
+    font-family: 'Please Write Me a Song';
+    font-size: 19px;
+    line-height: 1.7;
+    text-align: center;
+    width: 100%;
+    max-width: 550px;
+    box-sizing: border-box;
+    margin: 0;
 }

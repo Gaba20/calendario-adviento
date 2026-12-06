@@ -130,7 +130,49 @@ const regalos = {
             "Tu suavidad al hablarme o tocarme.",
             "Tu forma de ver la vida, la cual coincide con la mía."
         ]
-    }
+    },
+
+    4: {
+        titulo: "SOPA DE LETRAS NAVIDEÑA",
+        tipo: "sopa",
+        palabras: [
+            "ARBOL",
+            "RENO",
+            "CALCETIN",
+            "SANTACLAUS",
+            "REGALOS",
+            "VILLANCICOS",
+            "ESTRELLA",
+            "CAMPANAS",
+            "DUENDES",
+            "NIEVE",
+            "BASTON",
+            "VELAS",
+            "TRINEO",
+            "GALLETAS"
+        ]
+    },
+
+    5: {
+    titulo: "UNA NOTA PARA TI",
+    tipo: "carta",
+    texto: `
+        Holi amor,
+
+        Para cuando leas esto ya habrás tenido tu último día de trabajo. Sé que has tenido muchas dudas respecto a tu decisión, entonces decidí escribirte esto para intentar calmar un poco tu mente y que recuerdes que tienes a alguien a tu lado que está dispuesta a estar no solo en los buenos momentos, sino también en los malos y los difíciles; al fin y al cabo, de eso se trata amar a alguien.
+
+        Entiendo que tomar esta decisión puede dar miedo; no es fácil dejar atrás algo conocido, algo que ya se convirtió en parte del día a día y que, a pesar de lo negativo, trae ciertos beneficios. Sin embargo, quiero que recuerdes que hay muchas oportunidades afuera y estoy segura que vas a encontrar algo mejor, con mejores horarios, mejor pago, mejores compañeros de trabajo y, lo más importante, donde te sientas más cómodo y feliz.
+
+        No tienes que tener todo resuelto ya y tampoco tienes que demostrarle nada a nadie. Eres vos quien define tu propio valor, quien escribe tu propia historia y quien determina qué tan lejos llegas, no los demás. Ahora que no tienes que ir a trabajar por un tiempo aprovecha para descansar, respirar y volver a conectar contigo mismo. Sé que fue una decisión difícil, pero a veces las decisiones correctas no son fáciles y dar un paso hacia algo mejor implica dejar cosas atrás.
+
+        Confía en ti, confía en tu decisión, así como yo confío en ti.
+
+        Quiero que sepas que estoy muy orgullosa de ti, de que hayas tenido el valor de elegirte, de ponerte primero, de buscar algo mejor. No importa cuánto tarde en llegar una nueva oportunidad, yo siempre estaré para ti. Te acompañaré cuando sientas que nadie está a tu lado, te apoyaré cuando todos critiquen tu decisión, te sostendré cuando sientas que tu mundo se te vino a bajo y te recordaré tu valor cuando tu lo olvides. 
+
+        Te amo muchísimo,
+        Gaby ♡
+    `
+}
 };
 
 // MOSTRAR REGALO
@@ -277,14 +319,333 @@ function mostrarRegalo(dia) {
 
     }
 
+    // DÍA 4: SOPA DE LETRAS
+    else if (regalo.tipo === "sopa") {
+        iniciarSopa(regalo);
+    }
+
+    // DIA 5: NOTA
+    else if (regalo.tipo === "carta") {
+    contenidoRegalo.innerHTML = `
+        <div class="carta-texto">
+            ${regalo.texto.split('\n').map(parrafo =>
+                `<p>${parrafo}</p>`
+            ).join('')}
+        </div>
+    `;
+}
+
     ventanaRegalo.showModal();
 
 }
 
 
+// VARIABLES DEL JUEGO
+let temporizadorSopa = null;
+let tiempoRestante = 300;
+
+// INICIAR LA SOPA DE LETRAS
+function iniciarSopa(regalo) {
+    clearInterval(temporizadorSopa);
+    tiempoRestante = 300;
+
+    const palabras = regalo.palabras;
+    const tamano = 13;
+    const direcciones = [
+        [0, 1], [0, -1],
+        [1, 0], [-1, 0],
+        [1, 1], [1, -1],
+        [-1, 1], [-1, -1]
+    ];
+
+    const cuadricula = Array.from(
+        { length: tamano },
+        () => Array(tamano).fill("")
+    );
+
+    const ubicaciones = {};
+
+    // COLOCAR LAS PALABRAS
+    for (const palabra of palabras) {
+        let colocada = false;
+        let intentos = 0;
+
+        while (!colocada && intentos < 2000) {
+            intentos++;
+
+            const [df, dc] =
+                direcciones[Math.floor(Math.random() * direcciones.length)];
+
+            const fila = Math.floor(Math.random() * tamano);
+            const columna = Math.floor(Math.random() * tamano);
+
+            const filaFinal = fila + df * (palabra.length - 1);
+            const columnaFinal = columna + dc * (palabra.length - 1);
+
+            if (
+                filaFinal < 0 || filaFinal >= tamano ||
+                columnaFinal < 0 || columnaFinal >= tamano
+            ) {
+                continue;
+            }
+
+            let espacioLibre = true;
+
+            for (let i = 0; i < palabra.length; i++) {
+                const f = fila + df * i;
+                const c = columna + dc * i;
+
+                if (cuadricula[f][c] !== "") {
+                    espacioLibre = false;
+                    break;
+                }
+            }
+
+            if (!espacioLibre) continue;
+
+            const celdas = [];
+
+            for (let i = 0; i < palabra.length; i++) {
+                const f = fila + df * i;
+                const c = columna + dc * i;
+
+                cuadricula[f][c] = palabra[i];
+                celdas.push(`${f}-${c}`);
+            }
+
+            ubicaciones[palabra] = celdas;
+            colocada = true;
+        }
+    }
+
+    // RELLENAR ESPACIOS VACÍOS
+    const letras = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+
+    for (let f = 0; f < tamano; f++) {
+        for (let c = 0; c < tamano; c++) {
+            if (cuadricula[f][c] === "") {
+                cuadricula[f][c] =
+                    letras[Math.floor(Math.random() * letras.length)];
+            }
+        }
+    }
+
+    // CREAR LA INTERFAZ
+    contenidoRegalo.innerHTML = `
+        <div class="juego-sopa">
+            <p class="instrucciones-sopa">
+                Encuentra las 15 palabras antes de que se acabe el tiempo
+            </p>
+
+            <div class="temporizador-sopa" id="temporizador-sopa">
+                05:00
+            </div>
+
+            <button id="iniciar-sopa" class="boton-iniciar-sopa">
+                ♡ Iniciar juego ♡
+            </button>
+
+            <div class="cuadricula-sopa" id="cuadricula-sopa"></div>
+
+            <div class="lista-palabras" id="lista-palabras">
+                ${palabras.map(p => `
+                    <span class="palabra-sopa" data-palabra="${p}">
+                        ${p === "SANTACLAUS" ? "SANTA CLAUS" :
+                          p === "ARBOL" ? "ÁRBOL" :
+                          p === "CALCETIN" ? "CALCETÍN" :
+                          p === "BASTON" ? "BASTÓN" : p}
+                    </span>
+                `).join("")}
+            </div>
+
+            <p id="progreso-sopa">0 de 14 palabras encontradas</p>
+            <div id="mensaje-sopa"></div>
+        </div>
+    `;
+
+    const botonIniciar = document.querySelector("#iniciar-sopa");
+    const cuadriculaHTML = document.querySelector("#cuadricula-sopa");
+    const temporizadorHTML = document.querySelector("#temporizador-sopa");
+    const progresoHTML = document.querySelector("#progreso-sopa");
+    const mensajeHTML = document.querySelector("#mensaje-sopa");
+
+    const encontradas = new Set();
+    let primeraCelda = null;
+    let juegoIniciado = false;
+    let juegoTerminado = false;
+
+    // MOSTRAR LAS LETRAS
+    for (let f = 0; f < tamano; f++) {
+        for (let c = 0; c < tamano; c++) {
+            const celda = document.createElement("button");
+
+            celda.type = "button";
+            celda.classList.add("celda-sopa");
+            celda.textContent = cuadricula[f][c];
+            celda.dataset.fila = f;
+            celda.dataset.columna = c;
+            celda.disabled = true;
+
+            cuadriculaHTML.appendChild(celda);
+        }
+    }
+
+    // FORMATO DEL TIEMPO
+    function actualizarTiempo() {
+        const minutos = Math.floor(tiempoRestante / 60);
+        const segundos = tiempoRestante % 60;
+
+        temporizadorHTML.textContent =
+            `${String(minutos).padStart(2, "0")}:${String(segundos).padStart(2, "0")}`;
+    }
+
+    // COMENZAR EL JUEGO
+    botonIniciar.addEventListener("click", function() {
+        if (juegoIniciado) return;
+
+        juegoIniciado = true;
+        botonIniciar.disabled = true;
+        botonIniciar.textContent = "¡A encontrar palabras!";
+
+        document.querySelectorAll(".celda-sopa").forEach(celda => {
+            celda.disabled = false;
+        });
+
+        temporizadorSopa = setInterval(function() {
+            tiempoRestante--;
+            actualizarTiempo();
+
+            if (tiempoRestante <= 0) {
+                clearInterval(temporizadorSopa);
+                juegoTerminado = true;
+
+                mensajeHTML.innerHTML = `
+                    <p>¡Se acabó el tiempo! ♡</p>
+                    <button id="reintentar-sopa" class="boton-iniciar-sopa">
+                        Intentar de nuevo
+                    </button>
+                `;
+
+                document.querySelectorAll(".celda-sopa").forEach(celda => {
+                    celda.disabled = true;
+                });
+
+                document.querySelector("#reintentar-sopa")
+                    .addEventListener("click", () => iniciarSopa(regalo));
+            }
+        }, 1000);
+    });
+
+    // SELECCIONAR DOS EXTREMOS DE UNA PALABRA
+    cuadriculaHTML.addEventListener("click", function(event) {
+        const celda = event.target.closest(".celda-sopa");
+
+        if (!celda || !juegoIniciado || juegoTerminado) return;
+
+        const fila = Number(celda.dataset.fila);
+        const columna = Number(celda.dataset.columna);
+
+        if (!primeraCelda) {
+            primeraCelda = { fila, columna };
+            celda.classList.add("celda-seleccionada");
+            return;
+        }
+
+        const df = fila - primeraCelda.fila;
+        const dc = columna - primeraCelda.columna;
+
+        if (
+            df !== 0 && dc !== 0 &&
+            Math.abs(df) !== Math.abs(dc)
+        ) {
+            document.querySelectorAll(".celda-sopa").forEach(c => {
+                c.classList.remove("celda-seleccionada");
+            });
+
+            primeraCelda = null;
+            return;
+        }
+
+        const pasos = Math.max(Math.abs(df), Math.abs(dc));
+        const celdasSeleccionadas = [];
+
+        if (pasos === 0) {
+            celdasSeleccionadas.push(`${fila}-${columna}`);
+        } else {
+            const pasoFila = Math.sign(df);
+            const pasoColumna = Math.sign(dc);
+
+            for (let i = 0; i <= pasos; i++) {
+                const f = primeraCelda.fila + pasoFila * i;
+                const c = primeraCelda.columna + pasoColumna * i;
+
+                celdasSeleccionadas.push(`${f}-${c}`);
+            }
+        }
+
+        const palabraSeleccionada = celdasSeleccionadas.map(posicion => {
+            const [f, c] = posicion.split("-").map(Number);
+            return cuadricula[f][c];
+        }).join("");
+
+        const palabraInvertida =
+            palabraSeleccionada.split("").reverse().join("");
+
+        const palabraEncontrada = palabras.find(p =>
+            !encontradas.has(p) &&
+            (p === palabraSeleccionada || p === palabraInvertida)
+        );
+
+        document.querySelectorAll(".celda-sopa").forEach(c => {
+            c.classList.remove("celda-seleccionada");
+        });
+
+        if (palabraEncontrada) {
+            encontradas.add(palabraEncontrada);
+
+            celdasSeleccionadas.forEach(posicion => {
+                const [f, c] = posicion.split("-").map(Number);
+
+                const celda = cuadriculaHTML.querySelector(
+                    `[data-fila="${f}"][data-columna="${c}"]`
+                );
+
+                celda.classList.add("celda-encontrada");
+            });
+
+            document.querySelector(
+                `[data-palabra="${palabraEncontrada}"]`
+            ).classList.add("palabra-encontrada");
+
+            progresoHTML.textContent =
+                `${encontradas.size} de 14 palabras encontradas`;
+
+            if (encontradas.size === palabras.length) {
+                clearInterval(temporizadorSopa);
+                juegoTerminado = true;
+
+                document.querySelectorAll(".celda-sopa").forEach(c => {
+                    c.disabled = true;
+                });
+
+                mensajeHTML.innerHTML = `
+                    <div class="premio-galletas">
+                        <h3>¡LO LOGRASTE! 🎉</h3>
+                        <p>Te ganaste unas galletas</p>
+                        <h2>Espéralas el martes 8 ♡</h2>
+                    </div>
+                `;
+            }
+        }
+
+        primeraCelda = null;
+    });
+}
+
 // CERRAR REGALO
 
 botonCerrar.addEventListener("click", function() {
+    clearInterval(temporizadorSopa);
     ventanaRegalo.close();
 });
 
