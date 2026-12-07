@@ -653,3 +653,26 @@ footer {
     box-sizing: border-box;
     margin: 0;
 }
+
+.regalo-qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    color: var(--azul-noche);
+}
+
+.regalo-qr img {
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.regalo-qr p {
+    font-family: 'Please Write Me a Song';
+    font-size: 19px;
+    letter-spacing: 0.5px;
+    margin: 0;
+}

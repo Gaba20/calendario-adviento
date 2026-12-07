@@ -154,9 +154,9 @@ const regalos = {
     },
 
     5: {
-    titulo: "UNA NOTA PARA TI",
-    tipo: "carta",
-    texto: `
+        titulo: "UNA NOTA PARA TI",
+        tipo: "carta",
+        texto: `
         Holi amor,
 
         Para cuando leas esto ya habrás tenido tu último día de trabajo. Sé que has tenido muchas dudas respecto a tu decisión, entonces decidí escribirte esto para intentar calmar un poco tu mente y que recuerdes que tienes a alguien a tu lado que está dispuesta a estar no solo en los buenos momentos, sino también en los malos y los difíciles; al fin y al cabo, de eso se trata amar a alguien.
@@ -172,7 +172,12 @@ const regalos = {
         Te amo muchísimo,
         Gaby ♡
     `
-}
+    },
+
+    6: {
+        titulo: "UN ALBÚM DE FOTOS",
+        tipo: "qr"
+    }
 };
 
 // MOSTRAR REGALO
@@ -333,7 +338,17 @@ function mostrarRegalo(dia) {
             ).join('')}
         </div>
     `;
-}
+    }
+
+     // REGALO DIA 6
+    else if (regalo.tipo === "qr") {
+    contenidoRegalo.innerHTML = `
+        <div class="regalo-qr">
+            <img src="images/qr-album.png" alt="Código QR del álbum compartido">
+            <p>Para guardar todos nuestros recuerdos. La idea es luego hacer un scrapbook e imprimirlo ♡</p>
+        </div>
+    `;
+    }
 
     ventanaRegalo.showModal();
 
