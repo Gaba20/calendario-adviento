@@ -177,6 +177,12 @@ const regalos = {
     6: {
         titulo: "UN ALBÚM DE FOTOS",
         tipo: "qr"
+    },
+
+    7: {
+        titulo: "UNA HABITACIÓN PARA TI",
+        tipo: "virtual-room",
+        enlace: "https://carepackage.prasjain.com/p/ff7db642bc3bec854db224095bdd5679"
     }
 };
 
@@ -342,12 +348,32 @@ function mostrarRegalo(dia) {
 
      // REGALO DIA 6
     else if (regalo.tipo === "qr") {
-    contenidoRegalo.innerHTML = `
-        <div class="regalo-qr">
-            <img src="images/qr-album.png" alt="Código QR del álbum compartido">
-            <p>Para guardar todos nuestros recuerdos. La idea es luego hacer un scrapbook e imprimirlo ♡</p>
-        </div>
+        contenidoRegalo.innerHTML = `
+            <div class="regalo-qr">
+                <img src="images/qr-album.png" alt="Código QR del álbum compartido">
+                <p>Para guardar todos nuestros recuerdos. La idea es luego hacer un scrapbook e imprimirlo ♡</p>
+            </div>
     `;
+    }
+
+    // REGALO DIA 7
+    else if (regalo.tipo == "virtual-room") {
+        contenidoRegalo.innerHTML = `
+            <div class="regalo-virtual">
+                <p>
+                    Preparé un pequeño lugar para ti. Encuentra todos los regalos ♡
+                </p>
+
+                <a
+                    href="${regalo.enlace}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="boton-virtual"
+                >
+                    ♡ Entrar a tu habitación ♡
+                </a>
+            </div>
+        `;
     }
 
     ventanaRegalo.showModal();
