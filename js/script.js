@@ -183,6 +183,11 @@ const regalos = {
         titulo: "UNA HABITACIÓN PARA TI",
         tipo: "virtual-room",
         enlace: "https://carepackage.prasjain.com/p/ff7db642bc3bec854db224095bdd5679"
+    },
+
+    8: {
+        titulo: "UN BOUQUET PARA TI",
+        tipo: "bouquet"
     }
 };
 
@@ -374,6 +379,16 @@ function mostrarRegalo(dia) {
                 </a>
             </div>
         `;
+    }
+
+     // REGALO DIA 8
+    else if (regalo.tipo === "bouquet") {
+        contenidoRegalo.innerHTML = `
+            <div class="regalo-bouquet">
+                <img src="images/qr-bouquet.png" alt="Código QR del bouquet">
+                <p>Porque todos merecen recibir flores ♡</p>
+            </div>
+    `;
     }
 
     ventanaRegalo.showModal();

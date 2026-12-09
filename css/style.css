@@ -709,3 +709,26 @@ footer {
 .boton-virtual:hover {
     transform: scale(1.05);
 }
+
+.regalo-bouquet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    color: var(--azul-noche);
+}
+
+.regalo-bouquet img {
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.regalo-bouquet p {
+    font-family: 'Please Write Me a Song';
+    font-size: 19px;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
