@@ -188,6 +188,13 @@ const regalos = {
     8: {
         titulo: "UN BOUQUET PARA TI",
         tipo: "bouquet"
+    },
+
+    9: {
+        titulo: "UN ROMPECABEZAS PARA TI",
+        tipo: "rompecabezas",
+        enlace: "https://puzzel.org/en/jigsaw/play?p=-P8T-PV-PjWgpliGRXG0",
+        descarga: "images/rompecabezas.png"
     }
 };
 
@@ -387,6 +394,39 @@ function mostrarRegalo(dia) {
             <div class="regalo-bouquet">
                 <img src="images/qr-bouquet.png" alt="Código QR del bouquet">
                 <p>Porque todos merecen recibir flores ♡</p>
+            </div>
+    `;
+    }
+
+    // REGALO DÍA 9: ROMPECABEZAS
+    else if (regalo.tipo === "rompecabezas") {
+        contenidoRegalo.innerHTML = `
+            <div class="regalo-rompecabezas">
+
+                <p>
+                    ¡Un pequeño reto para ti! ♡
+                </p>
+
+                <a
+                    href="${regalo.enlace}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="boton-rompecabezas"
+                >
+                    ♡ Armar rompecabezas ♡
+                </a>
+
+                <p>
+                    Para que lo descargues cuando lo completes:
+                </p>
+
+                <a
+                    href="${regalo.descarga}"
+                    download="rompecabezas.png"
+                    class="boton-rompecabezas boton-descarga"
+                >
+                    ↓ Descargar rompecabezas
+                </a>
             </div>
     `;
     }
