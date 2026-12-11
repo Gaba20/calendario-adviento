@@ -195,6 +195,12 @@ const regalos = {
         tipo: "rompecabezas",
         enlace: "https://puzzel.org/en/jigsaw/play?p=-P8T-PV-PjWgpliGRXG0",
         descarga: "images/rompecabezas.png"
+    },
+
+    10: {
+        titulo: "GALLETAS DE LA FORTUNA PARA TI",
+        tipo: "galletas",
+        enlace: "https://canva.link/sgqzjg8fezgz4xn"
     }
 };
 
@@ -426,6 +432,31 @@ function mostrarRegalo(dia) {
                     class="boton-rompecabezas boton-descarga"
                 >
                     ↓ Descargar rompecabezas
+                </a>
+            </div>
+    `;
+    }
+
+// REGALO DÍA 10: GALLETAS
+    else if (regalo.tipo === "galletas") {
+        contenidoRegalo.innerHTML = `
+            <div class="regalo-galletas">
+
+                <p>
+                    ¡Un pequeño mensaje para ti! ♡
+                </p>
+
+                <p>
+                    Elige la galleta que más resuene contigo.
+                </p>
+
+                <a
+                    href="${regalo.enlace}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="boton-galletas"
+                >
+                    ♡ Elegir galleta ♡
                 </a>
             </div>
     `;
