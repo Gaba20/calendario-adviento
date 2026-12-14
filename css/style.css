@@ -812,3 +812,208 @@ footer {
 .boton-galletas:hover {
     transform: scale(1.05);
 }
+
+
+/* QUIZ: ¿QUÉ TANTO ME CONOCES? */
+
+.juego-quiz {
+    text-align: center;
+    padding: 0px;
+}
+
+.progreso-quiz {
+    color: var(--azul-noche);
+    font-family: 'Please write me a song';
+    margin-bottom: 10px;
+}
+
+.barra-progreso-quiz {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.relleno-progreso-quiz {
+    height: 100%;
+    background: #e9b7c5;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.pregunta-quiz {
+    font-family: 'Milky Biscuit';
+    font-size: 25px;
+    color: #9c6578;
+    margin-bottom: 5px;
+}
+
+.opciones-quiz {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.opcion-quiz {
+    display: block;
+    width: 100%;
+    min-height: 45px;
+    padding: 13px;
+    border: 2px solid #9c6578;
+    border-radius: 12px;
+    background: #e9b7c5;
+    color: #9c6578;
+    font-family: 'Please write me a song';
+    font-weight: bold;
+    font-size: 16px;
+    opacity: 1;
+    visibility: visible;
+    cursor: pointer;
+}
+
+.opcion-quiz:hover {
+    background: var(--crema);
+}
+
+.opcion-quiz.seleccionada {
+    background: var(--crema);
+    color: var(--azul-noche);
+}
+
+.boton-siguiente-quiz {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 20px;
+    background: #e9b7c5;
+    color: #9c6578;
+    font-family: 'Please write me a song';
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.boton-siguiente-quiz:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* RESULTADOS */
+
+.resultado-quiz {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start !important;
+    align-items: stretch;
+    height: auto !important;
+    min-height: 0 !important;
+    margin-top: 10px;
+    margin-bottom: 0px;
+}
+
+.resultado-quiz h2 {
+    color: #9c6578;
+    font-family: 'Please write me a song';
+    margin: 0 0 5px;
+    padding: 0;
+}
+
+.puntuacion-quiz {
+    margin-top: 0;
+    margin-bottom: 0px;
+    padding: 0 !important;
+    font-family: 'Please write me a song';
+    color: #9c6578;
+}
+
+.revision-quiz {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 5px !important;
+    font-family: 'Please write me a song';
+    font-weight: bold;
+    color: #9c6578;
+}
+
+.respuesta-quiz {
+    padding: 4px 8px;
+    margin: 0;
+    border-bottom: 1px solid rgba(216, 184, 117, 0.3);
+    font-family: 'Please write me a song';
+    color: #9c6578;
+}
+
+.respuesta-correcta {
+    color: #879c86;
+}
+
+.respuesta-incorrecta {
+    color: #e28b8b;
+}
+
+.respuesta-real {
+    color: var(--dorado);
+    font-size: 14px;
+}
+
+.regalo-certificado {
+    text-align: center;
+    padding: 15px;
+}
+
+.trofeo-certificado {
+    font-size: 100px;
+    cursor: pointer;
+    animation: flotar 2s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.trofeo-certificado:hover {
+    transform: scale(1.15);
+}
+
+.texto-certificado {
+    color: var(--azul-noche);
+    font-family: 'Please write me a song';
+    font-size: 19px;
+    margin: 10px 0;
+}
+
+.indicacion-certificado {
+    color: var(--crema);
+    font-family: 'Please write me a song';
+    font-weight: bold;
+}
+
+.imagen-certificado {
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.boton-certificado {
+    display: inline-block;
+    background-color: var(--dorado);
+    color: var(--azul-noche);
+    padding: 12px 25px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-family: 'Please write me a song';
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.boton-certificado:hover {
+    transform: scale(1.05);
+    background-color: var(--crema);
+}

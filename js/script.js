@@ -201,6 +201,69 @@ const regalos = {
         titulo: "GALLETAS DE LA FORTUNA PARA TI",
         tipo: "galletas",
         enlace: "https://canva.link/sgqzjg8fezgz4xn"
+    },
+
+    11: {
+        titulo: "¿QUÉ TANTO ME CONOCES?",
+        tipo: "quiz",
+        preguntas: [
+            {
+                pregunta: "¿Qué quería ser de pequeña?",
+                opciones: ["Chef", "Bailarina", "Barbie"],
+                correcta: 0
+            },
+            {
+                pregunta: "¿Cuál es mi serie favorita?",
+                opciones: ["Lupin", "The Witcher", "Alice in Borderland"],
+                correcta: 2
+            },
+            {
+                pregunta: "¿Cuántos deportes he practicado a lo largo de mi vida?",
+                opciones: ["2", "3", "4"],
+                correcta: 2
+            },
+            {
+                pregunta: "¿Cuál es mi trope favorito?",
+                opciones: ["Forbidden love", "Enemies to lovers", "Fake dating"],
+                correcta: 1
+            },
+            {
+                pregunta: "¿Cuál es mi signo zodiacal?",
+                opciones: ["Piscis", "Acuario", "Aries"],
+                correcta: 0
+            },
+            {
+                pregunta: "Si pudiera tener una cena con una persona famosa que ya falleció, ¿con quién sería?",
+                opciones: ["Marie Curie", "Ada Lovelace", "Rosalind Franklin"],
+                correcta: 0
+            },
+            {
+                pregunta: "¿Por cuál famosa me pusieron mi primer nombre?",
+                opciones: ["Gabriela Vergara", "Gabriela Sabatini", "Gabriela Koukalová"],
+                correcta: 1
+            },
+            {
+                pregunta: "¿Cuál es mi princesa de Disney favorita?",
+                opciones: ["Mérida", "Mulán", "Tiana"],
+                correcta: 1
+            },
+            {
+                pregunta: "¿Cuál era mi serie favorita de pequeña?",
+                opciones: ["Lab Rats", "Aventuras con los Kratt", "Octonautas"],
+                correcta: 0
+            },
+            {
+                pregunta: "¿Cuál era mi materia favorita en la escuela?",
+                opciones: ["Inglés", "Ciencias", "Mate"],
+                correcta: 2
+            }
+        ]
+    },
+
+    12: {
+        titulo: "UN RECONOCIMIENTO PARA TI",
+        tipo: "certificado",
+        imagen: "images/certificado.png"
     }
 };
 
@@ -462,6 +525,36 @@ function mostrarRegalo(dia) {
     `;
     }
 
+// REGALO DIA 11
+    else if (regalo.tipo === "quiz") {
+        iniciarQuiz(regalo);
+    }
+
+// REGALO DIA 12
+    else if (regalo.tipo === "certificado") {
+        contenidoRegalo.innerHTML = `
+            <div class="regalo-certificado">
+
+                <button
+                    type="button"
+                    id="trofeoCertificado"
+                    class="trofeo-certificado"
+                >
+                    🏆
+                </button>
+
+                <p class="texto-certificado">
+                    ¡Has ganado un premio!
+                </p>
+            </div>
+    `;
+
+    document.querySelector("#trofeoCertificado")
+        .addEventListener("click", function() {
+            mostrarCertificado(regalo);
+        });
+}
+
     ventanaRegalo.showModal();
 
 }
@@ -470,6 +563,177 @@ function mostrarRegalo(dia) {
 // VARIABLES DEL JUEGO
 let temporizadorSopa = null;
 let tiempoRestante = 300;
+
+
+// INICIAR QUIZ
+function iniciarQuiz(regalo) {
+
+    let preguntaActual = 0;
+    let respuestas = [];
+    let seleccionActual = null;
+
+    const preguntas = regalo.preguntas;
+
+    // MOSTRAR PREGUNTA
+    function mostrarPregunta() {
+
+        const pregunta = preguntas[preguntaActual];
+
+        contenidoRegalo.innerHTML = `
+            <div class="juego-quiz">
+
+                <p class="progreso-quiz">
+                    Pregunta ${preguntaActual + 1} de ${preguntas.length}
+                </p>
+
+                <div class="barra-progreso-quiz">
+                    <div class="relleno-progreso-quiz"
+                         style="width: ${(preguntaActual / preguntas.length) * 100}%">
+                    </div>
+                </div>
+
+                <h3 class="pregunta-quiz">
+                    ${pregunta.pregunta}
+                </h3>
+
+                <div class="opciones-quiz">
+                    ${pregunta.opciones.map((opcion, indice) => `
+                        <button
+                            type="button"
+                            class="opcion-quiz"
+                            data-indice="${indice}">
+                            ${opcion}
+                        </button>
+                    `).join("")}
+                </div>
+
+                <button
+                    type="button"
+                    id="siguiente-quiz"
+                    class="boton-siguiente-quiz"
+                    disabled>
+                    ${preguntaActual === preguntas.length - 1
+                        ? "Ver resultados"
+                        : "Siguiente pregunta →"}
+                </button>
+
+            </div>
+        `;
+
+        const opciones = contenidoRegalo.querySelectorAll(".opcion-quiz");
+        const botonSiguiente = document.querySelector("#siguiente-quiz");
+
+        // SELECCIONAR O CAMBIAR RESPUESTA
+        opciones.forEach(opcion => {
+
+            opcion.addEventListener("click", function() {
+
+                seleccionActual = Number(this.dataset.indice);
+
+                opciones.forEach(o => {
+                    o.classList.remove("seleccionada");
+                });
+
+                this.classList.add("seleccionada");
+
+                botonSiguiente.disabled = false;
+
+            });
+
+        });
+
+        // PASAR A LA SIGUIENTE PREGUNTA
+        botonSiguiente.addEventListener("click", function() {
+
+            if (seleccionActual === null) return;
+
+            respuestas[preguntaActual] = seleccionActual;
+
+            preguntaActual++;
+
+            if (preguntaActual < preguntas.length) {
+
+                seleccionActual = null;
+                mostrarPregunta();
+
+            } else {
+
+                mostrarResultados();
+
+            }
+
+        });
+
+    }
+
+    // MOSTRAR RESULTADOS
+    function mostrarResultados() {
+
+        let aciertos = 0;
+
+        preguntas.forEach((pregunta, indice) => {
+
+            if (respuestas[indice] === pregunta.correcta) {
+                aciertos++;
+            }
+
+        });
+
+        let mensaje = "";
+
+        contenidoRegalo.innerHTML = `
+            <div class="resultado-quiz">
+
+                <h2>¡Terminaste!</h2>
+
+                <p class="puntuacion-quiz">
+                    ${aciertos} / ${preguntas.length}
+                </p>
+
+                <p>${mensaje}</p>
+
+                <div class="revision-quiz">
+
+                    ${preguntas.map((pregunta, indice) => {
+
+                        const acerto =
+                            respuestas[indice] === pregunta.correcta;
+
+                        return `
+                            <div class="respuesta-quiz">
+
+                                <p>
+                                    ${indice + 1}. ${pregunta.pregunta}
+                                </p>
+
+                                <p class="${acerto ? "respuesta-correcta" : "respuesta-incorrecta"}">
+                                    Tu respuesta:
+                                    ${pregunta.opciones[respuestas[indice]]}
+                                    ${acerto ? " ✓" : " ✗"}
+                                </p>
+
+                                ${!acerto ? `
+                                    <p class="respuesta-real">
+                                        Respuesta correcta:
+                                        ${pregunta.opciones[pregunta.correcta]}
+                                    </p>
+                                ` : ""}
+
+                            </div>
+                        `;
+
+                    }).join("")}
+
+                </div>
+
+            </div>
+        `;
+
+    }
+
+    mostrarPregunta();
+
+}
 
 // INICIAR LA SOPA DE LETRAS
 function iniciarSopa(regalo) {
@@ -767,6 +1031,29 @@ function iniciarSopa(regalo) {
 
         primeraCelda = null;
     });
+}
+
+// MOSTRAR CERTIFICADO
+function mostrarCertificado(regalo) {
+    contenidoRegalo.innerHTML = `
+        <div class="regalo-certificado">
+
+            <img
+                src="${regalo.imagen}"
+                alt="Certificado de reconocimiento"
+                class="imagen-certificado"
+            >
+
+            <a
+                href="${regalo.imagen}"
+                download="Certificado-Manfred.png"
+                class="boton-certificado"
+            >
+                Descargar mi certificado
+            </a>
+
+        </div>
+    `;
 }
 
 // CERRAR REGALO
