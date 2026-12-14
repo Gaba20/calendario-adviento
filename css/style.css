@@ -1017,3 +1017,150 @@ footer {
     transform: scale(1.05);
     background-color: var(--crema);
 }
+
+
+/* CRUCIGRAMA */
+
+.crucigrama-contenedor {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    text-align: center;
+    color: var(--azul-noche);
+    font-family: 'Please write me a song';
+    overflow: hidden;
+}
+
+.introduccion-crucigrama {
+    color: var(--azul-noche);
+    font-size: 19px;
+    line-height: 1.5;
+    margin: 10px auto 20px;
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+.crucigrama-deslizable {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 0 18px;
+    box-sizing: border-box;
+}
+
+.crucigrama-cuadricula {
+    display: grid;
+    gap: 2px;
+    width: max-content;
+    margin: 0 auto;
+}
+
+.casilla-crucigrama {
+    width: 34px;
+    height: 34px;
+    position: relative;
+    background: var(--crema);
+    border: 1px solid var(--dorado);
+    box-sizing: border-box;
+}
+
+.letra-crucigrama {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--azul-noche);
+    text-align: center;
+    font-family: 'Please write me a song';
+    font-size: 19px;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.numero-crucigrama {
+    position: absolute;
+    top: 1px;
+    left: 2px;
+    font-size: 8px;
+    color: var(--azul-noche);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.casilla-vacia {
+    width: 34px;
+    height: 34px;
+}
+
+.pistas-crucigrama {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+    margin: 20px auto 0;
+    color: var(--azul-noche);
+    overflow-wrap: break-word;
+}
+
+.pistas-crucigrama h3 {
+    color: #a94349;
+    font-family: 'Please write me a song';
+    margin: 18px 0 8px;
+    font-size: 18px;
+}
+
+.pistas-crucigrama ol {
+    list-style: none;
+    padding-left: 25px;
+    margin: 0;
+}
+
+.pistas-crucigrama li {
+    color: var(--azul-noche);
+    font-size: 17px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    padding-left: 3px;
+    overflow-wrap: anywhere;
+}
+
+.boton-crucigrama {
+    background: #e9b7c5;
+    color: #9c6578;
+    border: 2px solid #9c6578;
+    border-radius: 17px;
+    padding: 12px 22px;
+    margin-top: 15px;
+    font-family: 'Please write me a song';
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.boton-crucigrama:hover {
+    transform: scale(1.04);
+}
+
+.letra-crucigrama.correcta {
+    background: #c4d8bd;
+}
+
+.letra-crucigrama.incorrecta {
+    background: #e6b5b5;
+}
+
+.resultado-crucigrama {
+    margin-top: 15px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.crucigrama-ganado {
+    color: var(--azul-noche);
+    font-size: 19px;
+    font-weight: bold;
+}

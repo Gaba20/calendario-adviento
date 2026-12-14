@@ -264,6 +264,11 @@ const regalos = {
         titulo: "UN RECONOCIMIENTO PARA TI",
         tipo: "certificado",
         imagen: "images/certificado.png"
+    },
+
+    13: {
+        titulo: "¿CUÁNTO RECUERDAS DE NOSOTROS?",
+        tipo: "crucigrama"
     }
 };
 
@@ -553,7 +558,12 @@ function mostrarRegalo(dia) {
         .addEventListener("click", function() {
             mostrarCertificado(regalo);
         });
-}
+    }
+
+// REGALO DIA 13
+    else if (regalo.tipo === "crucigrama") {
+        iniciarCrucigrama();
+    }
 
     ventanaRegalo.showModal();
 
@@ -1054,6 +1064,272 @@ function mostrarCertificado(regalo) {
 
         </div>
     `;
+}
+
+
+function iniciarCrucigrama() {
+
+    const palabras = [
+        {
+            numero: 1,
+            respuesta: "PURALMA",
+            fila: 0,
+            columna: 11,
+            direccion: "vertical",
+            pista: "Entre tantos lugares, hay uno al que siempre volvemos."
+        },
+        {
+            numero: 2,
+            respuesta: "RUNIT",
+            fila: 1,
+            columna: 10,
+            direccion: "horizontal",
+            pista: "La película quizás terminó, pero el recuerdo se quedó."
+        },
+        {
+            numero: 3,
+            respuesta: "TEAMO",
+            fila: 4,
+            columna: 4,
+            direccion: "vertical",
+            pista: "Estas palabras se quedan cortas para describir lo que sentimos."
+        },
+        {
+            numero: 4,
+            respuesta: "ANIVERSARIO",
+            fila: 6,
+            columna: 4,
+            direccion: "horizontal",
+            pista: "No soy una fecha cualquiera, cada año merezco celebración. ¿Qué soy?"
+        },
+        {
+            numero: 5,
+            respuesta: "INTOYOU",
+            fila: 6,
+            columna: 13,
+            direccion: "vertical",
+            pista: "No fue una serenata ni una carta, pero por medio de ella te dije algo que no sabía cómo decirte directamente."
+        },
+        {
+            numero: 6,
+            respuesta: "COMUORAL",
+            fila: 8,
+            columna: 0,
+            direccion: "horizontal",
+            pista: "El sitio donde dos caminos se cruzaron sin saber lo que vendría después."
+        }
+    ];
+
+    const filas = 13;
+    const columnas = 15;
+
+    // Identificar las letras que forman el crucigrama
+    const casillas = {};
+
+    palabras.forEach(palabra => {
+        for (let i = 0; i < palabra.respuesta.length; i++) {
+
+            const fila = palabra.fila +
+                (palabra.direccion === "vertical" ? i : 0);
+
+            const columna = palabra.columna +
+                (palabra.direccion === "horizontal" ? i : 0);
+
+            casillas[`${fila}-${columna}`] =
+                palabra.respuesta[i];
+        }
+    });
+
+    // Identificar dónde comienza cada palabra
+    const numeros = {};
+
+    palabras.forEach(palabra => {
+        numeros[`${palabra.fila}-${palabra.columna}`] =
+            palabra.numero;
+    });
+
+    let html = `
+        <div class="crucigrama-contenedor">
+
+            <p class="introduccion-crucigrama">
+                Un pequeño recorrido por nuestra historia.
+            </p>
+
+            <div class="crucigrama-deslizable">
+                <div class="crucigrama-cuadricula"
+                    style="grid-template-columns: repeat(${columnas}, 34px);">
+    `;
+
+    // Crear las casillas
+    for (let fila = 0; fila < filas; fila++) {
+        for (let columna = 0; columna < columnas; columna++) {
+
+            const clave = `${fila}-${columna}`;
+
+            if (casillas[clave]) {
+
+                html += `
+                    <div class="casilla-crucigrama">
+
+                        ${numeros[clave] ? `
+                            <span class="numero-crucigrama">
+                                ${numeros[clave]}
+                            </span>
+                        ` : ""}
+
+                        <input
+                            type="text"
+                            maxlength="1"
+                            class="letra-crucigrama"
+                            data-casilla="${clave}"
+                            autocomplete="off"
+                            aria-label="Fila ${fila + 1}, columna ${columna + 1}"
+                        >
+
+                    </div>
+                `;
+
+            } else {
+                html += `<div class="casilla-vacia"></div>`;
+            }
+        }
+    }
+
+    html += `
+                </div>
+            </div>
+
+            <div class="pistas-crucigrama">
+
+                <h3>Horizontales</h3>
+                <ol>
+    `;
+
+    palabras
+        .filter(p => p.direccion === "horizontal")
+        .forEach(p => {
+            html += `<li><strong>${p.numero}.</strong> ${p.pista}</li>`;
+        });
+
+    html += `
+                </ol>
+
+                <h3>Verticales</h3>
+                <ol>
+    `;
+
+    palabras
+        .filter(p => p.direccion === "vertical")
+        .forEach(p => {
+            html += `<li><strong>${p.numero}.</strong> ${p.pista}</li>`;
+        });
+
+    html += `
+                </ol>
+
+            </div>
+
+            <button
+                type="button"
+                id="comprobarCrucigrama"
+                class="boton-crucigrama"
+            >
+                Comprobar respuestas
+            </button>
+
+            <p id="resultadoCrucigrama"
+                class="resultado-crucigrama">
+            </p>
+
+        </div>
+    `;
+
+    contenidoRegalo.innerHTML = html;
+
+    // Permitir escribir solamente una letra
+    document.querySelectorAll(".letra-crucigrama")
+        .forEach(input => {
+
+            input.addEventListener("input", function() {
+                this.value = this.value
+                    .toUpperCase()
+                    .replace(/[^A-ZÑ]/g, "")
+                    .slice(0, 1);
+
+                this.classList.remove("incorrecta", "correcta");
+            });
+
+        });
+
+    // Comprobar las respuestas
+    document.querySelector("#comprobarCrucigrama")
+        .addEventListener("click", function() {
+
+            let correctas = 0;
+
+            document.querySelectorAll(".letra-crucigrama")
+                .forEach(input => {
+                    input.classList.remove("correcta", "incorrecta");
+                });
+
+            palabras.forEach(palabra => {
+
+                let respuestaUsuario = "";
+
+                const inputs = [];
+
+                for (let i = 0; i < palabra.respuesta.length; i++) {
+
+                    const fila = palabra.fila +
+                        (palabra.direccion === "vertical" ? i : 0);
+
+                    const columna = palabra.columna +
+                        (palabra.direccion === "horizontal" ? i : 0);
+
+                    const input = document.querySelector(
+                        `[data-casilla="${fila}-${columna}"]`
+                    );
+
+                    inputs.push(input);
+                    respuestaUsuario += input.value.toUpperCase();
+                }
+
+                const acertada =
+                    respuestaUsuario === palabra.respuesta;
+
+                if (acertada) {
+                    correctas++;
+                }
+
+                inputs.forEach(input => {
+                    input.classList.add(
+                        acertada ? "correcta" : "incorrecta"
+                    );
+                });
+
+            });
+
+            const resultado = document.querySelector(
+                "#resultadoCrucigrama"
+            );
+
+            if (correctas === palabras.length) {
+
+                resultado.textContent =
+                    "♡ ¡Lo lograste! ♡";
+
+                resultado.classList.add("crucigrama-ganado");
+
+            } else {
+
+                resultado.textContent =
+                    `¡Llevas ${correctas} de 6 palabras correctas! Sigue intentando.`;
+
+                resultado.classList.remove("crucigrama-ganado");
+            }
+
+        });
+
 }
 
 // CERRAR REGALO
