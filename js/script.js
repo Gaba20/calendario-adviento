@@ -269,6 +269,11 @@ const regalos = {
     13: {
         titulo: "¿CUÁNTO RECUERDAS DE NOSOTROS?",
         tipo: "crucigrama"
+    },
+
+    14: {
+        titulo: "UNA LISTA DE RECOMENDACIONES PARA TI",
+        tipo: "netflix"
     }
 };
 
@@ -563,6 +568,11 @@ function mostrarRegalo(dia) {
 // REGALO DIA 13
     else if (regalo.tipo === "crucigrama") {
         iniciarCrucigrama();
+    }
+
+// REGALO DIA 14
+    else if (regalo.tipo === "netflix") {
+        iniciarNetflix();
     }
 
     ventanaRegalo.showModal();
@@ -1041,6 +1051,98 @@ function iniciarSopa(regalo) {
 
         primeraCelda = null;
     });
+}
+
+// DIA 14 
+function iniciarNetflix() {
+
+    const recomendaciones = [
+        {
+            nombre: "Alice in Borderland",
+            genero: "Ciencia ficción · Suspenso · Supervivencia",
+            sinopsis: "Un gamer y sus amigos despiertan en una versión paralela de Tokio, donde deben participar en juegos para sobrevivir."
+        },
+        {
+            nombre: "Dead Boy Detectives",
+            genero: "Fantasía · Misterio · Sobrenatural",
+            sinopsis: "Dos adolescentes fantasma deciden quedarse en La Tierra para resolver misterios sobrenaturales y ayudar a otras almas."
+        },
+        {
+            nombre: "Lockwood & Co.",
+            genero: "Fantasía · Misterio · Terror",
+            sinopsis: "En un Londres plagado de fantasmas, tres jóvenes trabajan juntos en una agencia de investigación paranormal."
+        },
+        {
+            nombre: "Stranger Things",
+            genero: "Ciencia ficción · Terror · Misterio",
+            sinopsis: "La desaparición de un niño desencadena una serie de acontecimientos extraños en un pequeño pueblo, donde un grupo de amigos descubre que hay fuerzas sobrenaturales en juego."
+        },
+        {
+            nombre: "Hometown Cha-Cha-Cha",
+            genero: "Romance · Comedia · Drama",
+            sinopsis: "Una dentista de ciudad se muda a un pequeño pueblo costero y conoce a un hombre que parece ser el opuesto de ella, pero que poco a poco se vuelve en alguien especial."
+        },
+        {
+            nombre: "Hotel del Luna",
+            genero: "Fantasía · Romance · Drama",
+            sinopsis: "Un hotel misterioso, destinado exclusivamente a huéspedes fantasmales, es dirigido por una mujer con un pasado particular. Todo cambia cuando un joven comienza a trabajar allí."
+        },
+        {
+            nombre: "The Witcher",
+            genero: "Fantasía · Acción · Aventura",
+            sinopsis: "En un mundo lleno de monstruos, magia y conflictos, un cazador de criaturas intenta encontrar su lugar mientras su destino se entrelaza con el de otras personas."
+        },
+        {
+            nombre: "It's Okay to Not Be Okay",
+            genero: "Romance · Drama · Psicológico",
+            sinopsis: "Un trabajador de la salud mental y una escritora de cuentos infantiles con una personalidad peculiar comienzan a cruzar sus caminos y a sanar heridas del pasado."
+        },
+        {
+            nombre: "The Untamed",
+            genero: "Fantasía · Drama · Misterio",
+            sinopsis: "En un mundo de clanes y cultivadores espirituales, dos hombres se unen para descubrir los secretos de una serie de acontecimientos oscuros que marcaron su pasado."
+        },
+        {
+            nombre: "Tomorrow",
+            genero: "Fantasía · Drama · Acción",
+            sinopsis: "Un joven termina trabajando junto a un equipo de seres sobrenaturales cuya misión es salvar a personas del suicidio."
+        }
+    ];
+
+    let html = `
+        <div class="netflix-contenedor">
+
+            <p class="netflix-descripcion">
+                Como siempre dices que en Netflix no hay nada, aquí tienes una lista de algunas de mis series fav que puedes ver ahí.
+            </p>
+
+            <div class="netflix-lista">
+
+                ${recomendaciones.map((serie, indice) => `
+                    <div class="netflix-tarjeta">
+
+                        <span class="netflix-numero">
+                            ${String(indice + 1).padStart(2, "0")}
+                        </span>
+
+                        <h3>${serie.nombre}</h3>
+
+                        <p class="netflix-genero">
+                            ${serie.genero}
+                        </p>
+
+                        <p class="netflix-sinopsis">
+                            ${serie.sinopsis}
+                        </p>
+
+                    </div>
+                `).join("")}
+
+            </div>
+        </div>
+    `;
+
+    contenidoRegalo.innerHTML = html;
 }
 
 // MOSTRAR CERTIFICADO
