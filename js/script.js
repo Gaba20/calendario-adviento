@@ -1105,7 +1105,7 @@ function iniciarNetflix() {
         {
             nombre: "Tomorrow",
             genero: "Fantasía · Drama · Acción",
-            sinopsis: "Un joven termina trabajando junto a un equipo de seres sobrenaturales cuya misión es salvar a personas del suicidio."
+            sinopsis: "Un joven termina trabajando junto con grim reapers cuya misión es salvar a personas del suicidio."
         }
     ];
 
