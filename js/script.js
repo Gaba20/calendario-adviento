@@ -274,6 +274,12 @@ const regalos = {
     14: {
         titulo: "UNA LISTA DE RECOMENDACIONES PARA TI",
         tipo: "netflix"
+    },
+
+    15: {
+        titulo: "UNA MÁQUINA EXPENDEDORA PARA TI",
+        tipo: "maquina",
+        enlace: "https://canva.link/4l2d4oifwpe6lak"
     }
 };
 
@@ -573,6 +579,27 @@ function mostrarRegalo(dia) {
 // REGALO DIA 14
     else if (regalo.tipo === "netflix") {
         iniciarNetflix();
+    }
+
+// REGALO DÍA 14: MAQUINA
+    else if (regalo.tipo === "maquina") {
+        contenidoRegalo.innerHTML = `
+            <div class="regalo-maquina">
+
+                <p>
+                    ¡Elige un peluche y gana un regalo!
+                </p>
+
+                <a
+                    href="${regalo.enlace}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="boton-maquina"
+                >
+                    ♡ Elegir peluche ♡
+                </a>
+            </div>
+    `;
     }
 
     ventanaRegalo.showModal();
