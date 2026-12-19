@@ -171,7 +171,7 @@ const regalos = {
 
         Te amo muchísimo,
         Gaby ♡
-    `
+        `
     },
 
     6: {
@@ -295,7 +295,14 @@ const regalos = {
         tipo: "adivinanza",
         texto: "I have pointed fangs, and I sit and wait. I have piercing force, and I crunch with weight. I grab my victims, but they do not fight. I join them each with a single, quick bite. What am I?",
         respuesta: "A stapler"
-    }
+    },
+
+    18: {
+        titulo: "UN MENSAJE PARA TI",
+        tipo: "audio",
+        texto: "Hay algo que quiero que escuches ♡",
+        archivo: "music/audio.mp3"
+    },
 };
 
 // MOSTRAR REGALO
@@ -644,6 +651,28 @@ function mostrarRegalo(dia) {
 
                 <div class="respuesta-adivinanza">
                     ${regalo.respuesta}
+                </div>
+            </div>
+        `;
+    }
+
+
+    // REGALO DIA 18
+    else if (regalo.tipo === "audio") {
+        contenidoRegalo.innerHTML = `
+            <div class="regalo-audio">
+
+                <p class="texto-audio">
+                    ${regalo.texto}
+                </p>
+
+                <div class="cuadro-audio">
+                    <span class="icono-audio">♫</span>
+
+                    <audio controls>
+                        <source src="${regalo.archivo}" type="audio/mpeg">
+                        Tu navegador no puede reproducir este audio.
+                    </audio>
                 </div>
             </div>
         `;
