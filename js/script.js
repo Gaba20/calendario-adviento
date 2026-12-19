@@ -280,6 +280,21 @@ const regalos = {
         titulo: "UNA MÁQUINA EXPENDEDORA PARA TI",
         tipo: "maquina",
         enlace: "https://canva.link/4l2d4oifwpe6lak"
+    },
+
+    16: {
+        titulo: "UNA NOTA MENTAL PARA TI",
+        tipo: "nota",
+        texto: `
+        ♡ Sé amable contigo ♡
+    `
+    },
+
+    17: {
+        titulo: "UNA ADIVINANZA PARA TI",
+        tipo: "adivinanza",
+        texto: "I have pointed fangs, and I sit and wait. I have piercing force, and I crunch with weight. I grab my victims, but they do not fight. I join them each with a single, quick bite. What am I?",
+        respuesta: "A stapler"
     }
 };
 
@@ -581,7 +596,7 @@ function mostrarRegalo(dia) {
         iniciarNetflix();
     }
 
-// REGALO DÍA 14: MAQUINA
+// REGALO DÍA 15: MAQUINA
     else if (regalo.tipo === "maquina") {
         contenidoRegalo.innerHTML = `
             <div class="regalo-maquina">
@@ -600,6 +615,38 @@ function mostrarRegalo(dia) {
                 </a>
             </div>
     `;
+    }
+
+    // REGALO DIA 16: NOTA
+    else if (regalo.tipo === "nota") {
+        contenidoRegalo.innerHTML = `
+            <div class="nota-texto">
+                <p>${regalo.texto}</p>
+            </div>
+        `;
+    }
+
+    // REGALO DIA 17: ADIVINANZA
+    else if (regalo.tipo === "adivinanza") {
+        contenidoRegalo.innerHTML = `
+            <div class="adivinanza">
+                <p class="texto-adivinanza">${regalo.texto}</p>
+
+                <button 
+                    class="boton-respuesta"
+                    onclick="
+                        this.style.display = 'none';
+                        this.nextElementSibling.style.display = 'block';
+                    "
+                >
+                    ♡ Ver respuesta ♡
+                </button>
+
+                <div class="respuesta-adivinanza">
+                    ${regalo.respuesta}
+                </div>
+            </div>
+        `;
     }
 
     ventanaRegalo.showModal();
