@@ -308,7 +308,7 @@ const regalos = {
         titulo: "UNA CANCIÓN PARA TI",
         tipo: "video",
         nombre: "Beggining Middle End",
-        artista: "Leah Novel",
+        artista: "Leah Nobel",
         archivo: "videos/cancion.mp4"
     },
 };
