@@ -303,6 +303,14 @@ const regalos = {
         texto: "Hay algo que quiero que escuches ♡",
         archivo: "music/audio.mp3"
     },
+
+    19: {
+        titulo: "UNA CANCIÓN PARA TI",
+        tipo: "video",
+        nombre: "Beggining Middle End",
+        artista: "Leah Novel",
+        archivo: "videos/cancion.mp4"
+    },
 };
 
 // MOSTRAR REGALO
@@ -676,6 +684,22 @@ function mostrarRegalo(dia) {
                 </div>
             </div>
         `;
+    }
+
+    // REGALO DIA 19
+    else if (regalo.tipo === "video") {
+        contenidoRegalo.innerHTML = `
+            <div class="regalo-video">
+
+                <h3>${regalo.nombre}</h3>
+                <p class="artista">${regalo.artista}</p>
+
+                <video controls playsinline>
+                    <source src="${regalo.archivo}" type="video/mp4">
+                    Tu navegador no puede reproducir este video.
+                </video>
+            </div>
+    `;
     }
 
     ventanaRegalo.showModal();

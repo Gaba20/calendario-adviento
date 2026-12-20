@@ -1394,3 +1394,29 @@ footer {
     font-size: 13px;
     color: var(--rojo);
 }
+
+/* REGALO VIDEO */
+.regalo-video {
+    text-align: center;
+}
+
+.regalo-video h3 {
+    color: var(--rojo);
+    font-family: 'Please write me a song';
+    font-size: 19px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.regalo-video video {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.artista {
+    color: var(--azul-noche);
+    font-family: 'Please write me a song';
+    font-weight: bold;
+}
