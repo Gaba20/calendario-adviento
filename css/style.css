@@ -1420,3 +1420,57 @@ footer {
     font-family: 'Please write me a song';
     font-weight: bold;
 }
+
+/* DIA 20 - RETO */
+.reto-foto {
+    text-align: center;
+    color: var(--azul-noche);
+}
+
+.instruccion-reto {
+    font-family: "Please write me a song";
+    font-size: 19px;
+}
+
+.texto-tiempo {
+    font-family: "Please write me a song";
+    font-size: 19px;
+}
+
+.contador-reto {
+    font-family: "Milky Biscuit";
+    font-size: 55px;
+    color: var(--rojo);
+    margin: 10px 0 25px;
+}
+
+#foto-reto {
+    display: none;
+}
+
+.boton-foto-reto {
+    display: inline-block;
+    background-color: var(--verde);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: "Please write me a song";
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.foto-seleccionada-reto {
+    display: block;
+    max-width: 100%;
+    max-height: 150px;
+    object-fit: contain;
+    margin: 20px auto;
+    border-radius: 12px;
+}
+
+#mensaje-reto {
+    font-family: "Please write me a song";
+    color: var(--azul-noche);
+    font-size: 19px;
+}

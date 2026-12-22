@@ -311,6 +311,12 @@ const regalos = {
         artista: "Leah Nobel",
         archivo: "videos/cancion.mp4"
     },
+
+    20: {
+        titulo: "UN RETO PARA TI",
+        tipo: "reto",
+        color: "verde"
+    }
 };
 
 // MOSTRAR REGALO
@@ -700,6 +706,70 @@ function mostrarRegalo(dia) {
                 </video>
             </div>
     `;
+    }
+
+    // REGALO DIA 20
+    else if (regalo.tipo === "reto") {
+        clearInterval(temporizadorReto);
+
+        let tiempoRestante = 180;
+
+        contenidoRegalo.innerHTML = `
+            <div class="reto-foto">
+
+            <p class="instruccion-reto">
+                Tienes 3 minutos para encontrar un objeto de color morado.
+            </p>
+
+            <p class="texto-tiempo">El tiempo comienza ahora...</p>
+
+            <div class="contador-reto" id="contador-reto">
+                02:30
+            </div>
+
+            <div class="subir-foto-reto">
+                <label for="foto-reto" class="boton-foto-reto">
+                    ♡ Tomar una foto ♡
+                </label>
+
+                <input
+                    type="file"
+                    id="foto-reto"
+                    accept="image/*"
+                    capture="environment"
+                    onchange="mostrarFotoReto(event)"
+                >
+
+                <div id="vista-foto-reto"></div>
+            </div>
+
+            <p id="mensaje-reto"></p>
+
+        </div>
+    `;
+
+    temporizadorReto = setInterval(() => {
+
+        tiempoRestante--;
+
+        let minutos = Math.floor(tiempoRestante / 60);
+        let segundos = tiempoRestante % 60;
+
+        document.getElementById("contador-reto").textContent =
+            `${String(minutos).padStart(2, "0")}:${String(segundos).padStart(2, "0")}`;
+
+        if (tiempoRestante <= 0) {
+            clearInterval(temporizadorReto);
+
+            document.getElementById("contador-reto").textContent = "00:00";
+
+            document.getElementById("mensaje-reto").textContent =
+                "¡Se acabó el tiempo! ♡";
+
+            document.getElementById("foto-reto").disabled = true;
+        }
+
+    }, 1000);
     }
 
     ventanaRegalo.showModal();
@@ -1567,6 +1637,32 @@ botonCerrar.addEventListener("click", function() {
     clearInterval(temporizadorSopa);
     ventanaRegalo.close();
 });
+
+// INICIAR RETO
+let temporizadorReto = null;
+
+function mostrarFotoReto(event) {
+
+    const archivo = event.target.files[0];
+
+    if (!archivo) return;
+
+    const vista = document.getElementById("vista-foto-reto");
+
+    vista.innerHTML = `
+        <img
+            src="${URL.createObjectURL(archivo)}"
+            class="foto-seleccionada-reto"
+        >
+    `;
+
+    clearInterval(temporizadorReto);
+
+    document.getElementById("contador-reto").textContent = "¡LISTO!";
+
+    document.getElementById("mensaje-reto").textContent =
+        "♡ ¡Felicidades, haz completado el reto! ♡";
+}
 
 
 // NIEVE ANIMADA
