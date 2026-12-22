@@ -316,6 +316,12 @@ const regalos = {
         titulo: "UN RETO PARA TI",
         tipo: "reto",
         color: "verde"
+    },
+
+    21: {
+        titulo: "UN MURDER MISTERY PARA NOSOTROS",
+        tipo: "misterio",
+        enlace: "https://store.steampowered.com/app/2084050/Unsolved_Case/"
     }
 };
 
@@ -770,6 +776,27 @@ function mostrarRegalo(dia) {
         }
 
     }, 1000);
+    }
+
+    // REGALO DIA 21: MISTERIO
+    else if (regalo.tipo === "misterio") {
+        contenidoRegalo.innerHTML = `
+            <div class="regalo-misterio">
+
+                <p>
+                    ¡Descarga el juego y resuelve el misterio!
+                </p>
+
+                <a
+                    href="${regalo.enlace}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="boton-misterio"
+                >
+                    ♡ Resolver el misterio ♡
+                </a>
+            </div>
+    `;
     }
 
     ventanaRegalo.showModal();
