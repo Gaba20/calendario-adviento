@@ -322,6 +322,11 @@ const regalos = {
         titulo: "UN MURDER MISTERY PARA NOSOTROS",
         tipo: "misterio",
         enlace: "https://store.steampowered.com/app/2084050/Unsolved_Case/"
+    },
+
+    22: {
+        titulo: "UN JUEGO DE MEMORIA PARA TI",
+        tipo: "memoria"
     }
 };
 
@@ -797,6 +802,31 @@ function mostrarRegalo(dia) {
                 </a>
             </div>
     `;
+    }
+
+    // REGALO DIA 22: MEMORIA
+    else if (regalo.tipo === "memoria") {
+        contenidoRegalo.innerHTML = `
+            <div class="juego-f1">
+
+                <h2>♡ TEMÁTICA: F1 ♡</h2>
+
+                <p class="instruccion-f1">
+                    Encuentra a los dos pilotos de cada escudería.
+                </p>
+
+                <div class="estadisticas-f1">
+                    <span>Movimientos: <strong id="movimientos-f1">0</strong></span>
+                    <span>Parejas: <strong id="parejas-f1">0/6</strong></span>
+                </div>
+
+                <div class="tablero-f1" id="tablero-f1"></div>
+
+                <p id="mensaje-f1" class="mensaje-f1"></p>
+            </div>
+    `;
+
+    iniciarMemoriaF1();
     }
 
     ventanaRegalo.showModal();
@@ -1691,6 +1721,167 @@ function mostrarFotoReto(event) {
         "♡ ¡Felicidades, haz completado el reto! ♡";
 }
 
+// JUEGO DE MEMORIA
+const pilotosF1 = [
+    { nombre: "Lando", equipo: "McLaren" },
+    { nombre: "Oscar", equipo: "McLaren" },
+
+    { nombre: "Charles", equipo: "Ferrari" },
+    { nombre: "Lewis", equipo: "Ferrari" },
+
+    { nombre: "Max", equipo: "Red Bull" },
+    { nombre: "Isack", equipo: "Red Bull" },
+
+    { nombre: "George", equipo: "Mercedes" },
+    { nombre: "Kimi", equipo: "Mercedes" },
+
+    { nombre: "Fernando", equipo: "Aston Martin" },
+    { nombre: "Lance", equipo: "Aston Martin" },
+
+    { nombre: "Alex", equipo: "Williams" },
+    { nombre: "Carlos", equipo: "Williams" }
+];
+
+let cartasF1 = [];
+let primeraCartaF1 = null;
+let segundaCartaF1 = null;
+let bloqueadoF1 = false;
+let movimientosF1 = 0;
+let parejasF1 = 0;
+
+
+function iniciarMemoriaF1() {
+
+    primeraCartaF1 = null;
+    segundaCartaF1 = null;
+    bloqueadoF1 = false;
+    movimientosF1 = 0;
+    parejasF1 = 0;
+
+    // Mezclar las cartas
+    cartasF1 = [...pilotosF1].sort(() => Math.random() - 0.5);
+
+    const tablero = document.getElementById("tablero-f1");
+
+    tablero.innerHTML = "";
+
+    cartasF1.forEach((piloto, indice) => {
+
+        tablero.innerHTML += `
+            <button
+                class="carta-f1"
+                id="carta-f1-${indice}"
+                onclick="voltearCartaF1(${indice})"
+            >
+                <span class="reverso-f1">♡</span>
+
+                <div class="frente-f1">
+                    <img src="images/${piloto.nombre.toLowerCase()}.jpeg"
+                        alt="Piloto de Fórmula 1">
+                </div>
+            </button>
+        `;
+
+    });
+
+}
+
+
+function voltearCartaF1(indice) {
+
+    if (bloqueadoF1) return;
+
+    const carta = document.getElementById(`carta-f1-${indice}`);
+
+    if (
+        carta.classList.contains("volteada") ||
+        carta.classList.contains("encontrada")
+    ) {
+        return;
+    }
+
+    carta.classList.add("volteada");
+
+    if (primeraCartaF1 === null) {
+
+        primeraCartaF1 = indice;
+
+    } else {
+
+        segundaCartaF1 = indice;
+
+        movimientosF1++;
+
+        document.getElementById("movimientos-f1").textContent =
+            movimientosF1;
+
+        comprobarParejaF1();
+
+    }
+
+}
+
+
+function comprobarParejaF1() {
+
+    const piloto1 = cartasF1[primeraCartaF1];
+    const piloto2 = cartasF1[segundaCartaF1];
+
+    if (piloto1.equipo === piloto2.equipo) {
+
+        // ¡Son compañeros de equipo!
+        const carta1 = document.getElementById(
+            `carta-f1-${primeraCartaF1}`
+        );
+
+        const carta2 = document.getElementById(
+            `carta-f1-${segundaCartaF1}`
+        );
+
+        carta1.classList.add("encontrada");
+        carta2.classList.add("encontrada");
+
+        parejasF1++;
+
+        document.getElementById("parejas-f1").textContent =
+            `${parejasF1}/6`;
+
+        primeraCartaF1 = null;
+        segundaCartaF1 = null;
+
+        if (parejasF1 === 6) {
+
+            document.getElementById("mensaje-f1").textContent =
+                "🏁 ¡Felicidades, encontraste todas las parejas!";
+
+        }
+
+    } else {
+
+        // No son compañeros: volver a ocultar
+        bloqueadoF1 = true;
+
+        setTimeout(() => {
+
+            const carta1 = document.getElementById(
+                `carta-f1-${primeraCartaF1}`
+            );
+
+            const carta2 = document.getElementById(
+                `carta-f1-${segundaCartaF1}`
+            );
+
+            carta1.classList.remove("volteada");
+            carta2.classList.remove("volteada");
+
+            primeraCartaF1 = null;
+            segundaCartaF1 = null;
+
+            bloqueadoF1 = false;
+
+        }, 1000);
+    }
+}
 
 // NIEVE ANIMADA
 
