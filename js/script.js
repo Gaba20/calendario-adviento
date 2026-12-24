@@ -327,6 +327,18 @@ const regalos = {
     22: {
         titulo: "UN JUEGO DE MEMORIA PARA TI",
         tipo: "memoria"
+    },
+    
+    23: {
+        titulo: "UNA FRASE PARA TI",
+        tipo: "nota",
+        texto: `♡ Eres la luz de mis días ♡`
+    },
+
+    24: {
+        titulo: "UN ÚLTIMO REGALO",
+        tipo: "nota",
+        texto: `Soy dueña del lugar. Busca donde la reina de la casa se acuesta a descansar.`
     }
 };
 
